@@ -1,0 +1,3127 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="theme-color" content="#008CBA">
+  <meta name="description" content="FishCare.com.bd - Your complete aquaculture management and e-commerce platform">
+  <title>FishCare.com.bd</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <style>
+    :root {
+      --primary: #008CBA;
+      --primary-dark: #006d91;
+      --primary-light: #33a3c7;
+      --accent: #F07822;
+      --accent-dark: #d4651b;
+      --accent-light: #f59352;
+      --bg-primary: #f0f8fa;
+      --bg-secondary: #ffffff;
+      --bg-card: #ffffff;
+      --text-primary: #1a2b3c;
+      --text-secondary: #5a6b7c;
+      --text-muted: #8a9bac;
+      --border: #d0e8ef;
+      --success: #22c55e;
+      --error: #ef4444;
+      --warning: #f59e0b;
+      --shadow-sm: 0 1px 2px rgba(0,0,0,0.05);
+      --shadow-md: 0 4px 12px rgba(0,140,186,0.12);
+      --shadow-lg: 0 10px 30px rgba(0,140,186,0.18);
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 20px;
+      --radius-full: 9999px;
+      --font-en: 'Poppins', sans-serif;
+      --font-bn: 'Hind Siliguri', sans-serif;
+      --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .dark {
+      --bg-primary: #0a1929;
+      --bg-secondary: #0d2137;
+      --bg-card: #132f4c;
+      --text-primary: #e3f2fd;
+      --text-secondary: #90caf9;
+      --text-muted: #64b5f6;
+      --border: #1e4976;
+      --shadow-md: 0 4px 12px rgba(0,0,0,0.3);
+      --shadow-lg: 0 10px 30px rgba(0,0,0,0.4);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html, body {
+      height: 100%;
+      overflow: hidden;
+    }
+
+    body {
+      font-family: var(--font-en);
+      background: var(--bg-primary);
+      color: var(--text-primary);
+      transition: var(--transition);
+    }
+
+    body.lang-bn {
+      font-family: var(--font-bn);
+    }
+
+    /* Scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: var(--bg-secondary);
+    }
+    ::-webkit-scrollbar-thumb {
+      background: var(--primary-light);
+      border-radius: 3px;
+    }
+
+    /* App Container */
+    #app {
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      max-width: 480px;
+      margin: 0 auto;
+      background: var(--bg-secondary);
+      box-shadow: var(--shadow-lg);
+      position: relative;
+      overflow: hidden;
+    }
+
+    @media (min-width: 768px) {
+      #app {
+        max-width: 420px;
+        margin: 20px auto;
+        height: calc(100% - 40px);
+        border-radius: var(--radius-lg);
+      }
+    }
+
+    /* Header */
+    .header {
+      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+      color: white;
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: relative;
+      z-index: 100;
+      box-shadow: var(--shadow-md);
+    }
+
+    .header-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .logo-icon {
+      width: 40px;
+      height: 40px;
+      background: white;
+      border-radius: var(--radius-md);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+    }
+
+    .logo-text {
+      font-weight: 700;
+      font-size: 18px;
+      letter-spacing: -0.5px;
+    }
+
+    .logo-text span {
+      color: var(--accent);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .header-btn {
+      width: 40px;
+      height: 40px;
+      border: none;
+      background: rgba(255,255,255,0.15);
+      color: white;
+      border-radius: var(--radius-md);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      transition: var(--transition);
+      position: relative;
+    }
+
+    .header-btn:hover {
+      background: rgba(255,255,255,0.25);
+    }
+
+    .cart-badge {
+      position: absolute;
+      top: -4px;
+      right: -4px;
+      background: var(--accent);
+      color: white;
+      font-size: 10px;
+      font-weight: 700;
+      min-width: 18px;
+      height: 18px;
+      border-radius: var(--radius-full);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 2px solid var(--primary);
+    }
+
+    .back-btn {
+      background: none;
+      border: none;
+      color: white;
+      font-size: 20px;
+      cursor: pointer;
+      padding: 8px;
+      margin: -8px;
+      margin-right: 4px;
+    }
+
+    .page-title {
+      font-size: 18px;
+      font-weight: 600;
+    }
+
+    /* Main Content */
+    .main-content {
+      flex: 1;
+      overflow-y: auto;
+      overflow-x: hidden;
+      scroll-behavior: smooth;
+    }
+
+    /* Views */
+    .view {
+      display: none;
+      min-height: 100%;
+      animation: fadeIn 0.3s ease;
+    }
+
+    .view.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes slideUp {
+      from { opacity: 0; transform: translateY(100%); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.05); }
+    }
+
+    @keyframes ripple {
+      to {
+        transform: scale(4);
+        opacity: 0;
+      }
+    }
+
+    /* Bottom Navigation */
+    .bottom-nav {
+      display: flex;
+      background: var(--bg-card);
+      border-top: 1px solid var(--border);
+      padding: 8px 12px;
+      padding-bottom: max(8px, env(safe-area-inset-bottom));
+      box-shadow: 0 -4px 20px rgba(0,0,0,0.08);
+    }
+
+    .nav-item {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      padding: 8px 4px;
+      border: none;
+      background: none;
+      color: var(--text-muted);
+      font-size: 10px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: var(--transition);
+      border-radius: var(--radius-md);
+      font-family: inherit;
+    }
+
+    .nav-item i {
+      font-size: 20px;
+      transition: var(--transition);
+    }
+
+    .nav-item.active {
+      color: var(--primary);
+    }
+
+    .nav-item.active i {
+      transform: scale(1.1);
+    }
+
+    .nav-item:hover:not(.active) {
+      color: var(--text-secondary);
+      background: var(--bg-primary);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 14px 24px;
+      border: none;
+      border-radius: var(--radius-md);
+      font-family: inherit;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: var(--transition);
+      text-decoration: none;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+      color: white;
+      box-shadow: 0 4px 15px rgba(0,140,186,0.35);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(0,140,186,0.45);
+    }
+
+    .btn-accent {
+      background: linear-gradient(135deg, var(--accent) 0%, var(--accent-dark) 100%);
+      color: white;
+      box-shadow: 0 4px 15px rgba(240,120,34,0.35);
+    }
+
+    .btn-accent:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(240,120,34,0.45);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--primary);
+      border: 2px solid var(--primary);
+    }
+
+    .btn-outline:hover {
+      background: var(--primary);
+      color: white;
+    }
+
+    .btn-ghost {
+      background: var(--bg-primary);
+      color: var(--text-primary);
+    }
+
+    .btn-ghost:hover {
+      background: var(--border);
+    }
+
+    .btn-sm {
+      padding: 10px 16px;
+      font-size: 13px;
+    }
+
+    .btn-lg {
+      padding: 16px 32px;
+      font-size: 16px;
+    }
+
+    .btn-block {
+      width: 100%;
+    }
+
+    .btn:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+      transform: none !important;
+    }
+
+    /* Forms */
+    .form-group {
+      margin-bottom: 20px;
+    }
+
+    .form-label {
+      display: block;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text-primary);
+      margin-bottom: 8px;
+    }
+
+    .form-input {
+      width: 100%;
+      padding: 14px 16px;
+      border: 2px solid var(--border);
+      border-radius: var(--radius-md);
+      font-family: inherit;
+      font-size: 16px;
+      color: var(--text-primary);
+      background: var(--bg-card);
+      transition: var(--transition);
+    }
+
+    .form-input:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 4px rgba(0,140,186,0.1);
+    }
+
+    .form-input::placeholder {
+      color: var(--text-muted);
+    }
+
+    .form-input.error {
+      border-color: var(--error);
+    }
+
+    .form-error {
+      font-size: 12px;
+      color: var(--error);
+      margin-top: 6px;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .form-select {
+      appearance: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='%235a6b7c'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M19 9l-7 7-7-7'%3E%3C/path%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 12px center;
+      background-size: 20px;
+      padding-right: 44px;
+    }
+
+    /* Cards */
+    .card {
+      background: var(--bg-card);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-md);
+      overflow: hidden;
+      transition: var(--transition);
+    }
+
+    .card:hover {
+      box-shadow: var(--shadow-lg);
+    }
+
+    .card-body {
+      padding: 16px;
+    }
+
+    /* Product Card */
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      padding: 16px;
+    }
+
+    .product-card {
+      background: var(--bg-card);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+      transition: var(--transition);
+      cursor: pointer;
+    }
+
+    .product-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-lg);
+    }
+
+    .product-image {
+      aspect-ratio: 1;
+      background: linear-gradient(135deg, var(--bg-primary) 0%, var(--border) 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 48px;
+      color: var(--primary);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .product-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .product-badge {
+      position: absolute;
+      top: 8px;
+      left: 8px;
+      background: var(--accent);
+      color: white;
+      font-size: 10px;
+      font-weight: 700;
+      padding: 4px 8px;
+      border-radius: var(--radius-sm);
+    }
+
+    .product-info {
+      padding: 12px;
+    }
+
+    .product-category {
+      font-size: 10px;
+      font-weight: 600;
+      color: var(--primary);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .product-name {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text-primary);
+      margin: 4px 0;
+      line-height: 1.3;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .product-price {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 8px;
+    }
+
+    .price-current {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    .price-old {
+      font-size: 12px;
+      color: var(--text-muted);
+      text-decoration: line-through;
+    }
+
+    .add-to-cart-btn {
+      width: 100%;
+      margin-top: 10px;
+      padding: 10px;
+      font-size: 12px;
+    }
+
+    /* Categories */
+    .categories-scroll {
+      display: flex;
+      gap: 10px;
+      padding: 16px;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .categories-scroll::-webkit-scrollbar {
+      display: none;
+    }
+
+    .category-chip {
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 16px;
+      background: var(--bg-card);
+      border: 2px solid var(--border);
+      border-radius: var(--radius-full);
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      cursor: pointer;
+      transition: var(--transition);
+      scroll-snap-align: start;
+      white-space: nowrap;
+    }
+
+    .category-chip:hover, .category-chip.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: white;
+    }
+
+    .category-chip i {
+      font-size: 16px;
+    }
+
+    /* Search */
+    .search-bar {
+      padding: 0 16px 16px;
+    }
+
+    .search-input-wrapper {
+      position: relative;
+    }
+
+    .search-input-wrapper i {
+      position: absolute;
+      left: 16px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-muted);
+      font-size: 18px;
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 14px 16px 14px 48px;
+      border: 2px solid var(--border);
+      border-radius: var(--radius-full);
+      font-family: inherit;
+      font-size: 15px;
+      color: var(--text-primary);
+      background: var(--bg-card);
+      transition: var(--transition);
+    }
+
+    .search-input:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 4px rgba(0,140,186,0.1);
+    }
+
+    /* Section Header */
+    .section-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 16px;
+      margin-bottom: 12px;
+    }
+
+    .section-title {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .section-link {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--primary);
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    /* Auth View */
+    .auth-container {
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      min-height: 100%;
+    }
+
+    .auth-header {
+      text-align: center;
+      margin-bottom: 32px;
+    }
+
+    .auth-logo {
+      width: 80px;
+      height: 80px;
+      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+      border-radius: var(--radius-lg);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 40px;
+      margin: 0 auto 16px;
+      box-shadow: var(--shadow-lg);
+    }
+
+    .auth-title {
+      font-size: 24px;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 8px;
+    }
+
+    .auth-subtitle {
+      font-size: 14px;
+      color: var(--text-secondary);
+    }
+
+    .auth-form {
+      flex: 1;
+    }
+
+    .auth-divider {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin: 24px 0;
+    }
+
+    .auth-divider::before,
+    .auth-divider::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: var(--border);
+    }
+
+    .auth-divider span {
+      font-size: 12px;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      font-weight: 600;
+    }
+
+    .auth-footer {
+      text-align: center;
+      font-size: 14px;
+      color: var(--text-secondary);
+    }
+
+    .auth-footer a {
+      color: var(--primary);
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    .password-toggle {
+      position: absolute;
+      right: 16px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      cursor: pointer;
+      font-size: 18px;
+    }
+
+    .form-input-wrapper {
+      position: relative;
+    }
+
+    /* Calculator View */
+    .calculator-container {
+      padding: 16px;
+    }
+
+    .calc-tabs {
+      display: flex;
+      background: var(--bg-primary);
+      border-radius: var(--radius-lg);
+      padding: 4px;
+      margin-bottom: 20px;
+    }
+
+    .calc-tab {
+      flex: 1;
+      padding: 12px 16px;
+      border: none;
+      background: none;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      cursor: pointer;
+      border-radius: var(--radius-md);
+      transition: var(--transition);
+    }
+
+    .calc-tab.active {
+      background: var(--primary);
+      color: white;
+      box-shadow: var(--shadow-md);
+    }
+
+    .calc-card {
+      background: var(--bg-card);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .calc-card-title {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .calc-card-title i {
+      color: var(--primary);
+    }
+
+    .calc-inputs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+
+    .calc-input-group {
+      text-align: center;
+    }
+
+    .calc-input-group label {
+      display: block;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      margin-bottom: 6px;
+    }
+
+    .calc-input-group input {
+      width: 100%;
+      padding: 12px 8px;
+      text-align: center;
+      font-size: 18px;
+      font-weight: 700;
+      border: 2px solid var(--border);
+      border-radius: var(--radius-md);
+      background: var(--bg-primary);
+      color: var(--text-primary);
+      transition: var(--transition);
+    }
+
+    .calc-input-group input:focus {
+      outline: none;
+      border-color: var(--primary);
+    }
+
+    .calc-result {
+      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      text-align: center;
+      color: white;
+      margin-bottom: 16px;
+    }
+
+    .calc-result-label {
+      font-size: 14px;
+      opacity: 0.9;
+      margin-bottom: 4px;
+    }
+
+    .calc-result-value {
+      font-size: 36px;
+      font-weight: 700;
+      line-height: 1.2;
+    }
+
+    .calc-result-unit {
+      font-size: 16px;
+      opacity: 0.9;
+    }
+
+    .dosage-card {
+      background: linear-gradient(135deg, var(--accent-light) 0%, var(--accent) 100%);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      color: white;
+    }
+
+    .dosage-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+    }
+
+    .dosage-title {
+      font-size: 16px;
+      font-weight: 700;
+    }
+
+    .dosage-select {
+      padding: 8px 12px;
+      border: 2px solid rgba(255,255,255,0.3);
+      border-radius: var(--radius-md);
+      background: rgba(255,255,255,0.15);
+      color: white;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .dosage-select option {
+      background: var(--accent-dark);
+      color: white;
+    }
+
+    .dosage-amount {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .dosage-value {
+      font-size: 32px;
+      font-weight: 700;
+    }
+
+    .dosage-unit {
+      font-size: 16px;
+      opacity: 0.9;
+    }
+
+    /* Cart View */
+    .cart-container {
+      padding: 16px;
+    }
+
+    .cart-empty {
+      text-align: center;
+      padding: 60px 24px;
+    }
+
+    .cart-empty-icon {
+      font-size: 80px;
+      color: var(--border);
+      margin-bottom: 16px;
+    }
+
+    .cart-empty-title {
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 8px;
+    }
+
+    .cart-empty-text {
+      font-size: 14px;
+      color: var(--text-secondary);
+      margin-bottom: 24px;
+    }
+
+    .cart-item {
+      display: flex;
+      gap: 12px;
+      padding: 16px;
+      background: var(--bg-card);
+      border-radius: var(--radius-lg);
+      margin-bottom: 12px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .cart-item-image {
+      width: 80px;
+      height: 80px;
+      background: var(--bg-primary);
+      border-radius: var(--radius-md);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 32px;
+      color: var(--primary);
+      flex-shrink: 0;
+    }
+
+    .cart-item-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: var(--radius-md);
+    }
+
+    .cart-item-info {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .cart-item-name {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text-primary);
+      margin-bottom: 4px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .cart-item-price {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--accent);
+      margin-bottom: 8px;
+    }
+
+    .cart-item-qty {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .qty-btn {
+      width: 32px;
+      height: 32px;
+      border: 2px solid var(--border);
+      background: var(--bg-primary);
+      border-radius: var(--radius-sm);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      color: var(--text-primary);
+      font-size: 16px;
+      transition: var(--transition);
+    }
+
+    .qty-btn:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .qty-value {
+      font-size: 16px;
+      font-weight: 700;
+      min-width: 24px;
+      text-align: center;
+    }
+
+    .cart-item-remove {
+      background: none;
+      border: none;
+      color: var(--error);
+      font-size: 18px;
+      cursor: pointer;
+      padding: 8px;
+      opacity: 0.7;
+      transition: var(--transition);
+    }
+
+    .cart-item-remove:hover {
+      opacity: 1;
+    }
+
+    .cart-summary {
+      background: var(--bg-card);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      margin-top: 16px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .cart-summary-row {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 12px;
+      font-size: 14px;
+      color: var(--text-secondary);
+    }
+
+    .cart-summary-row.total {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 2px dashed var(--border);
+      margin-bottom: 0;
+    }
+
+    .cart-summary-row.total .cart-summary-value {
+      color: var(--accent);
+    }
+
+    /* Advice View */
+    .advice-container {
+      padding: 16px;
+    }
+
+    .advice-card {
+      background: var(--bg-card);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow-sm);
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .advice-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-lg);
+    }
+
+    .advice-image {
+      aspect-ratio: 16/9;
+      background: linear-gradient(135deg, var(--bg-primary) 0%, var(--border) 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 48px;
+      color: var(--primary);
+      position: relative;
+    }
+
+    .advice-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .advice-play-btn {
+      position: absolute;
+      width: 60px;
+      height: 60px;
+      background: rgba(0,0,0,0.6);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-size: 24px;
+    }
+
+    .advice-content {
+      padding: 16px;
+    }
+
+    .advice-meta {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+    }
+
+    .advice-meta i {
+      color: var(--primary);
+    }
+
+    .advice-title {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 8px;
+      line-height: 1.4;
+    }
+
+    .advice-excerpt {
+      font-size: 13px;
+      color: var(--text-secondary);
+      line-height: 1.6;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    /* Profile View */
+    .profile-container {
+      padding: 16px;
+    }
+
+    .profile-header {
+      text-align: center;
+      padding: 24px;
+      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+      border-radius: var(--radius-lg);
+      color: white;
+      margin-bottom: 20px;
+    }
+
+    .profile-avatar {
+      width: 80px;
+      height: 80px;
+      background: rgba(255,255,255,0.2);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 32px;
+      margin: 0 auto 12px;
+      border: 3px solid rgba(255,255,255,0.3);
+    }
+
+    .profile-name {
+      font-size: 20px;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .profile-email {
+      font-size: 14px;
+      opacity: 0.9;
+    }
+
+    .profile-menu {
+      background: var(--bg-card);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .profile-menu-item {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding: 16px 20px;
+      border: none;
+      background: none;
+      width: 100%;
+      text-align: left;
+      cursor: pointer;
+      color: var(--text-primary);
+      font-family: inherit;
+      font-size: 15px;
+      transition: var(--transition);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .profile-menu-item:last-child {
+      border-bottom: none;
+    }
+
+    .profile-menu-item:hover {
+      background: var(--bg-primary);
+    }
+
+    .profile-menu-item i {
+      width: 24px;
+      font-size: 18px;
+      color: var(--primary);
+    }
+
+    .profile-menu-item span {
+      flex: 1;
+    }
+
+    .profile-menu-item .chevron {
+      color: var(--text-muted);
+      font-size: 14px;
+    }
+
+    .profile-menu-item.danger {
+      color: var(--error);
+    }
+
+    .profile-menu-item.danger i {
+      color: var(--error);
+    }
+
+    .lang-switch {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--bg-primary);
+      padding: 4px;
+      border-radius: var(--radius-full);
+    }
+
+    .lang-switch-btn {
+      padding: 6px 12px;
+      border: none;
+      background: none;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      cursor: pointer;
+      border-radius: var(--radius-full);
+      transition: var(--transition);
+    }
+
+    .lang-switch-btn.active {
+      background: var(--primary);
+      color: white;
+    }
+
+    /* Product Detail Modal */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.5);
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+      z-index: 1000;
+      padding: 20px;
+    }
+
+    .modal-overlay.active {
+      display: flex;
+    }
+
+    .modal-content {
+      background: var(--bg-secondary);
+      border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+      width: 100%;
+      max-width: 480px;
+      max-height: 90vh;
+      overflow-y: auto;
+      animation: slideUp 0.3s ease;
+    }
+
+    @media (min-width: 768px) {
+      .modal-content {
+        border-radius: var(--radius-lg);
+        max-height: 80vh;
+      }
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px;
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      background: var(--bg-secondary);
+      z-index: 10;
+    }
+
+    .modal-title {
+      font-size: 18px;
+      font-weight: 700;
+    }
+
+    .modal-close {
+      width: 36px;
+      height: 36px;
+      border: none;
+      background: var(--bg-primary);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      color: var(--text-secondary);
+      font-size: 18px;
+      transition: var(--transition);
+    }
+
+    .modal-close:hover {
+      background: var(--border);
+      color: var(--text-primary);
+    }
+
+    .modal-body {
+      padding: 20px;
+    }
+
+    .product-detail-image {
+      aspect-ratio: 1;
+      background: var(--bg-primary);
+      border-radius: var(--radius-lg);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 80px;
+      color: var(--primary);
+      margin-bottom: 20px;
+    }
+
+    .product-detail-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: var(--radius-lg);
+    }
+
+    .product-detail-category {
+      display: inline-block;
+      padding: 4px 12px;
+      background: var(--primary);
+      color: white;
+      font-size: 11px;
+      font-weight: 700;
+      border-radius: var(--radius-full);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 12px;
+    }
+
+    .product-detail-name {
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 8px;
+      line-height: 1.3;
+    }
+
+    .product-detail-price {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .product-detail-price .price-current {
+      font-size: 28px;
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    .product-detail-price .price-old {
+      font-size: 16px;
+    }
+
+    .product-detail-desc {
+      font-size: 14px;
+      color: var(--text-secondary);
+      line-height: 1.7;
+      margin-bottom: 20px;
+    }
+
+    .product-detail-qty {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+
+    .product-detail-qty label {
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    /* Video Player Modal */
+    .video-modal .modal-content {
+      background: #000;
+      padding: 0;
+    }
+
+    .video-container {
+      position: relative;
+      padding-top: 56.25%;
+      background: #000;
+    }
+
+    .video-container iframe {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      border: none;
+    }
+
+    /* Toast Notifications */
+    .toast-container {
+      position: fixed;
+      top: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 2000;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-width: calc(100% - 40px);
+      width: 380px;
+    }
+
+    .toast {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 14px 16px;
+      background: var(--bg-card);
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-lg);
+      animation: slideIn 0.3s ease;
+      border-left: 4px solid var(--primary);
+    }
+
+    .toast.success {
+      border-left-color: var(--success);
+    }
+
+    .toast.error {
+      border-left-color: var(--error);
+    }
+
+    .toast-icon {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      flex-shrink: 0;
+    }
+
+    .toast.success .toast-icon {
+      background: rgba(34,197,94,0.15);
+      color: var(--success);
+    }
+
+    .toast.error .toast-icon {
+      background: rgba(239,68,68,0.15);
+      color: var(--error);
+    }
+
+    .toast-message {
+      flex: 1;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--text-primary);
+    }
+
+    @keyframes slideIn {
+      from {
+        opacity: 0;
+        transform: translateY(-20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Loading Spinner */
+    .spinner {
+      width: 40px;
+      height: 40px;
+      border: 3px solid var(--border);
+      border-top-color: var(--primary);
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    .loading-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(255,255,255,0.9);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 3000;
+    }
+
+    .dark .loading-overlay {
+      background: rgba(10,25,41,0.9);
+    }
+
+    .loading-overlay.active {
+      display: flex;
+    }
+
+    /* Checkout Form */
+    .checkout-section {
+      margin-bottom: 24px;
+    }
+
+    .checkout-section-title {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .checkout-section-title i {
+      color: var(--primary);
+    }
+
+    .payment-methods {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+
+    .payment-method {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      padding: 16px;
+      border: 2px solid var(--border);
+      border-radius: var(--radius-md);
+      cursor: pointer;
+      transition: var(--transition);
+      background: var(--bg-card);
+    }
+
+    .payment-method:hover, .payment-method.selected {
+      border-color: var(--primary);
+      background: rgba(0,140,186,0.05);
+    }
+
+    .payment-method.selected {
+      box-shadow: 0 0 0 3px rgba(0,140,186,0.2);
+    }
+
+    .payment-method i {
+      font-size: 28px;
+      color: var(--primary);
+    }
+
+    .payment-method span {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    /* Confirmation Modal */
+    .confirm-modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.5);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 2500;
+      padding: 20px;
+    }
+
+    .confirm-modal.active {
+      display: flex;
+    }
+
+    .confirm-dialog {
+      background: var(--bg-card);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      max-width: 340px;
+      width: 100%;
+      text-align: center;
+      animation: fadeIn 0.2s ease;
+    }
+
+    .confirm-icon {
+      width: 60px;
+      height: 60px;
+      background: rgba(239,68,68,0.1);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 28px;
+      color: var(--error);
+      margin: 0 auto 16px;
+    }
+
+    .confirm-title {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 8px;
+    }
+
+    .confirm-message {
+      font-size: 14px;
+      color: var(--text-secondary);
+      margin-bottom: 20px;
+    }
+
+    .confirm-actions {
+      display: flex;
+      gap: 12px;
+    }
+
+    .confirm-actions .btn {
+      flex: 1;
+    }
+
+    /* Utility */
+    .text-center { text-align: center; }
+    .mt-4 { margin-top: 16px; }
+    .mb-4 { margin-bottom: 16px; }
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+  <div id="app">
+    <!-- Header -->
+    <header class="header" id="mainHeader">
+      <div class="header-left">
+        <div class="logo">
+          <div class="logo-icon">🐟</div>
+          <div class="logo-text">Fish<span>Care</span></div>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button class="header-btn" id="langToggle" title="Language">
+          <span id="langIcon">EN</span>
+        </button>
+        <button class="header-btn" id="cartBtn" onclick="app.navigate('cart')">
+          <i class="fas fa-shopping-cart"></i>
+          <span class="cart-badge" id="cartBadge">0</span>
+        </button>
+        <button class="header-btn" id="themeToggle" title="Toggle Theme">
+          <i class="fas fa-moon"></i>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <!-- Home View -->
+      <section class="view active" id="homeView">
+        <div class="search-bar" style="padding-top: 16px;">
+          <div class="search-input-wrapper">
+            <i class="fas fa-search"></i>
+            <input type="text" class="search-input" id="searchInput" data-i18n-placeholder="search_placeholder">
+          </div>
+        </div>
+
+        <div class="categories-scroll" id="categoriesScroll">
+          <!-- Categories will be rendered here -->
+        </div>
+
+        <div class="section-header">
+          <h2 class="section-title" data-i18n="featured_products">Featured Products</h2>
+          <a href="#" class="section-link" onclick="app.navigate('shop'); return false;">
+            <span data-i18n="view_all">View All</span>
+            <i class="fas fa-chevron-right"></i>
+          </a>
+        </div>
+
+        <div class="product-grid" id="featuredProducts">
+          <!-- Products will be rendered here -->
+        </div>
+
+        <div class="section-header" style="margin-top: 8px;">
+          <h2 class="section-title" data-i18n="latest_advice">Latest Advice</h2>
+          <a href="#" class="section-link" onclick="app.navigate('advice'); return false;">
+            <span data-i18n="view_all">View All</span>
+            <i class="fas fa-chevron-right"></i>
+          </a>
+        </div>
+
+        <div class="advice-container" style="padding-top: 0;" id="latestAdvice">
+          <!-- Advice cards will be rendered here -->
+        </div>
+      </section>
+
+      <!-- Shop View -->
+      <section class="view" id="shopView">
+        <div class="search-bar" style="padding-top: 16px;">
+          <div class="search-input-wrapper">
+            <i class="fas fa-search"></i>
+            <input type="text" class="search-input" id="shopSearchInput" data-i18n-placeholder="search_products">
+          </div>
+        </div>
+
+        <div class="categories-scroll" id="shopCategoriesScroll">
+          <!-- Categories will be rendered here -->
+        </div>
+
+        <div class="product-grid" id="shopProducts">
+          <!-- Products will be rendered here -->
+        </div>
+      </section>
+
+      <!-- Calculator View -->
+      <section class="view" id="calculatorView">
+        <div class="calculator-container">
+          <div class="calc-tabs">
+            <button class="calc-tab active" data-shape="rectangular" data-i18n="rectangular">Rectangular</button>
+            <button class="calc-tab" data-shape="circular" data-i18n="circular">Circular</button>
+          </div>
+
+          <div class="calc-card" id="rectangularCalc">
+            <h3 class="calc-card-title">
+              <i class="fas fa-ruler-combined"></i>
+              <span data-i18n="pond_dimensions">Pond Dimensions</span>
+            </h3>
+            <div class="calc-inputs">
+              <div class="calc-input-group">
+                <label data-i18n="length_m">Length (m)</label>
+                <input type="number" id="pondLength" value="10" min="0" step="0.1">
+              </div>
+              <div class="calc-input-group">
+                <label data-i18n="width_m">Width (m)</label>
+                <input type="number" id="pondWidth" value="5" min="0" step="0.1">
+              </div>
+              <div class="calc-input-group">
+                <label data-i18n="depth_m">Depth (m)</label>
+                <input type="number" id="pondDepth" value="1.5" min="0" step="0.1">
+              </div>
+            </div>
+          </div>
+
+          <div class="calc-card hidden" id="circularCalc">
+            <h3 class="calc-card-title">
+              <i class="fas fa-circle"></i>
+              <span data-i18n="pond_dimensions">Pond Dimensions</span>
+            </h3>
+            <div class="calc-inputs" style="grid-template-columns: repeat(2, 1fr);">
+              <div class="calc-input-group">
+                <label data-i18n="radius_m">Radius (m)</label>
+                <input type="number" id="pondRadius" value="5" min="0" step="0.1">
+              </div>
+              <div class="calc-input-group">
+                <label data-i18n="depth_m">Depth (m)</label>
+                <input type="number" id="pondDepthCircular" value="1.5" min="0" step="0.1">
+              </div>
+            </div>
+          </div>
+
+          <div class="calc-result">
+            <div class="calc-result-label" data-i18n="total_volume">Total Volume</div>
+            <div class="calc-result-value" id="volumeResult">75,000</div>
+            <div class="calc-result-unit" data-i18n="liters">Liters</div>
+          </div>
+
+          <div class="dosage-card">
+            <div class="dosage-header">
+              <h3 class="dosage-title" data-i18n="medicine_dosage">Medicine Dosage</h3>
+              <select class="dosage-select" id="medicineSelect">
+                <option value="zeolite" data-rate="5">Zeolite (5g/L)</option>
+                <option value="probiotic" data-rate="0.5">Probiotic (0.5ml/L)</option>
+                <option value="oxygen" data-rate="2">Oxygen Tab (2g/L)</option>
+                <option value="lime" data-rate="10">Lime (10g/L)</option>
+              </select>
+            </div>
+            <div class="dosage-amount">
+              <span class="dosage-value" id="dosageResult">375</span>
+              <span class="dosage-unit" id="dosageUnit">kg</span>
+            </div>
+            <button class="btn btn-primary btn-block" onclick="app.addDosageToCart()">
+              <i class="fas fa-cart-plus"></i>
+              <span data-i18n="add_to_cart">Add to Cart</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Advice View -->
+      <section class="view" id="adviceView">
+        <div class="advice-container" id="adviceList">
+          <!-- Advice cards will be rendered here -->
+        </div>
+      </section>
+
+      <!-- Cart View -->
+      <section class="view" id="cartView">
+        <div class="cart-container" id="cartContainer">
+          <!-- Cart items will be rendered here -->
+        </div>
+      </section>
+
+      <!-- Checkout View -->
+      <section class="view" id="checkoutView">
+        <div class="cart-container">
+          <div class="checkout-section">
+            <h3 class="checkout-section-title">
+              <i class="fas fa-user"></i>
+              <span data-i18n="billing_details">Billing Details</span>
+            </h3>
+            <div class="form-group">
+              <label class="form-label" data-i18n="full_name">Full Name</label>
+              <input type="text" class="form-input" id="checkoutName" data-i18n-placeholder="enter_name">
+            </div>
+            <div class="form-group">
+              <label class="form-label" data-i18n="phone">Phone</label>
+              <input type="tel" class="form-input" id="checkoutPhone" data-i18n-placeholder="enter_phone">
+            </div>
+            <div class="form-group">
+              <label class="form-label" data-i18n="address">Address</label>
+              <input type="text" class="form-input" id="checkoutAddress" data-i18n-placeholder="enter_address">
+            </div>
+          </div>
+
+          <div class="checkout-section">
+            <h3 class="checkout-section-title">
+              <i class="fas fa-credit-card"></i>
+              <span data-i18n="payment_method">Payment Method</span>
+            </h3>
+            <div class="payment-methods">
+              <div class="payment-method selected" data-method="bkash">
+                <i class="fas fa-mobile-alt"></i>
+                <span>bKash</span>
+              </div>
+              <div class="payment-method" data-method="nagad">
+                <i class="fas fa-wallet"></i>
+                <span>Nagad</span>
+              </div>
+              <div class="payment-method" data-method="rocket">
+                <i class="fas fa-money-bill-wave"></i>
+                <span>Rocket</span>
+              </div>
+              <div class="payment-method" data-method="cod">
+                <i class="fas fa-hand-holding-usd"></i>
+                <span data-i18n="cash_on_delivery">COD</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="cart-summary">
+            <div class="cart-summary-row">
+              <span data-i18n="subtotal">Subtotal</span>
+              <span id="checkoutSubtotal">৳0</span>
+            </div>
+            <div class="cart-summary-row">
+              <span data-i18n="shipping">Shipping</span>
+              <span id="checkoutShipping">৳60</span>
+            </div>
+            <div class="cart-summary-row total">
+              <span data-i18n="total">Total</span>
+              <span class="cart-summary-value" id="checkoutTotal">৳0</span>
+            </div>
+          </div>
+
+          <button class="btn btn-accent btn-block btn-lg mt-4" onclick="app.placeOrder()">
+            <i class="fas fa-lock"></i>
+            <span data-i18n="place_order">Place Order</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Profile View -->
+      <section class="view" id="profileView">
+        <div class="profile-container" id="profileContainer">
+          <!-- Profile content will be rendered here -->
+        </div>
+      </section>
+
+      <!-- Auth View -->
+      <section class="view" id="authView">
+        <div class="auth-container" id="authContainer">
+          <!-- Auth forms will be rendered here -->
+        </div>
+      </section>
+
+      <!-- Article View -->
+      <section class="view" id="articleView">
+        <div class="advice-container" id="articleContent">
+          <!-- Article content will be rendered here -->
+        </div>
+      </section>
+    </main>
+
+    <!-- Bottom Navigation -->
+    <nav class="bottom-nav" id="bottomNav">
+      <button class="nav-item active" data-view="home">
+        <i class="fas fa-home"></i>
+        <span data-i18n="home">Home</span>
+      </button>
+      <button class="nav-item" data-view="shop">
+        <i class="fas fa-store"></i>
+        <span data-i18n="shop">Shop</span>
+      </button>
+      <button class="nav-item" data-view="calculator">
+        <i class="fas fa-calculator"></i>
+        <span data-i18n="calculator">Calculator</span>
+      </button>
+      <button class="nav-item" data-view="advice">
+        <i class="fas fa-book-open"></i>
+        <span data-i18n="advice">Advice</span>
+      </button>
+      <button class="nav-item" data-view="profile">
+        <i class="fas fa-user"></i>
+        <span data-i18n="profile">Profile</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- Product Detail Modal -->
+  <div class="modal-overlay" id="productModal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3 class="modal-title" data-i18n="product_details">Product Details</h3>
+        <button class="modal-close" onclick="app.closeProductModal()">
+          <i class="fas fa-times"></i>
+        </button>
+      </div>
+      <div class="modal-body" id="productModalBody">
+        <!-- Product details will be rendered here -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Video Modal -->
+  <div class="modal-overlay video-modal" id="videoModal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3 class="modal-title" id="videoTitle">Video</h3>
+        <button class="modal-close" onclick="app.closeVideoModal()">
+          <i class="fas fa-times"></i>
+        </button>
+      </div>
+      <div class="video-container" id="videoContainer">
+        <!-- Video iframe will be inserted here -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Confirm Modal -->
+  <div class="confirm-modal" id="confirmModal">
+    <div class="confirm-dialog">
+      <div class="confirm-icon">
+        <i class="fas fa-exclamation-triangle"></i>
+      </div>
+      <h3 class="confirm-title" id="confirmTitle">Confirm Action</h3>
+      <p class="confirm-message" id="confirmMessage">Are you sure you want to proceed?</p>
+      <div class="confirm-actions">
+        <button class="btn btn-ghost" onclick="app.closeConfirm()">
+          <span data-i18n="cancel">Cancel</span>
+        </button>
+        <button class="btn btn-accent" id="confirmBtn" onclick="app.confirmAction()">
+          <span data-i18n="confirm">Confirm</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div class="toast-container" id="toastContainer"></div>
+
+  <!-- Loading Overlay -->
+  <div class="loading-overlay" id="loadingOverlay">
+    <div class="spinner"></div>
+  </div>
+
+  <script>
+    // ============================================================
+    // FishCare.com.bd - Complete Web Application
+    // Clean Architecture with State Management
+    // ============================================================
+
+    // Translations (i18n)
+    const translations = {
+      en: {
+        home: 'Home',
+        shop: 'Shop',
+        calculator: 'Calculator',
+        advice: 'Advice',
+        profile: 'Profile',
+        search_placeholder: 'Search products, advice...',
+        search_products: 'Search products...',
+        featured_products: 'Featured Products',
+        latest_advice: 'Latest Advice',
+        view_all: 'View All',
+        add_to_cart: 'Add to Cart',
+        rectangular: 'Rectangular',
+        circular: 'Circular',
+        pond_dimensions: 'Pond Dimensions',
+        length_m: 'Length (m)',
+        width_m: 'Width (m)',
+        depth_m: 'Depth (m)',
+        radius_m: 'Radius (m)',
+        total_volume: 'Total Volume',
+        liters: 'Liters',
+        medicine_dosage: 'Medicine Dosage',
+        cart: 'Cart',
+        cart_empty: 'Your cart is empty',
+        cart_empty_desc: 'Add products to your cart and they will appear here',
+        start_shopping: 'Start Shopping',
+        subtotal: 'Subtotal',
+        shipping: 'Shipping',
+        total: 'Total',
+        checkout: 'Checkout',
+        billing_details: 'Billing Details',
+        full_name: 'Full Name',
+        phone: 'Phone',
+        address: 'Address',
+        enter_name: 'Enter your full name',
+        enter_phone: 'Enter your phone number',
+        enter_address: 'Enter your address',
+        payment_method: 'Payment Method',
+        cash_on_delivery: 'Cash on Delivery',
+        place_order: 'Place Order',
+        product_details: 'Product Details',
+        quantity: 'Quantity',
+        login: 'Login',
+        register: 'Register',
+        email: 'Email',
+        password: 'Password',
+        confirm_password: 'Confirm Password',
+        enter_email: 'Enter your email',
+        enter_password: 'Enter your password',
+        forgot_password: 'Forgot Password?',
+        no_account: "Don't have an account?",
+        have_account: 'Already have an account?',
+        my_orders: 'My Orders',
+        settings: 'Settings',
+        help: 'Help & Support',
+        logout: 'Logout',
+        guest: 'Guest User',
+        login_to_continue: 'Login to continue',
+        cancel: 'Cancel',
+        confirm: 'Confirm',
+        remove_item: 'Remove Item',
+        remove_item_confirm: 'Are you sure you want to remove this item from your cart?',
+        added_to_cart: 'Added to cart!',
+        order_placed: 'Order placed successfully!',
+        login_success: 'Login successful!',
+        register_success: 'Registration successful!',
+        logout_success: 'Logged out successfully',
+        all_categories: 'All',
+        zeolite: 'Zeolite',
+        oxygen: 'Oxygen',
+        probiotic: 'Probiotic',
+        medicine: 'Medicine',
+        feed: 'Feed',
+        equipment: 'Equipment'
+      },
+      bn: {
+        home: 'হোম',
+        shop: 'শপ',
+        calculator: 'ক্যালকুলেটর',
+        advice: 'পরামর্শ',
+        profile: 'প্রোফাইল',
+        search_placeholder: 'পণ্য, পরামর্শ খুঁজুন...',
+        search_products: 'পণ্য খুঁজুন...',
+        featured_products: 'বৈশিষ্ট্যযুক্ত পণ্য',
+        latest_advice: 'সর্বশেষ পরামর্শ',
+        view_all: 'সব দেখুন',
+        add_to_cart: 'কার্টে যোগ করুন',
+        rectangular: 'আয়তাকার',
+        circular: 'বৃত্তাকার',
+        pond_dimensions: 'পুকুরের মাপ',
+        length_m: 'দৈর্ঘ্য (মি)',
+        width_m: 'প্রস্থ (মি)',
+        depth_m: 'গভীরতা (মি)',
+        radius_m: 'ব্যাসার্ধ (মি)',
+        total_volume: 'মোট আয়তন',
+        liters: 'লিটার',
+        medicine_dosage: 'ওষুধের ডোজ',
+        cart: 'কার্ট',
+        cart_empty: 'আপনার কার্ট খালি',
+        cart_empty_desc: 'পণ্য কার্টে যোগ করুন এবং তারা এখানে দেখা যাবে',
+        start_shopping: 'শপিং শুরু করুন',
+        subtotal: 'সাবটোটাল',
+        shipping: 'শিপিং',
+        total: 'মোট',
+        checkout: 'চেকআউট',
+        billing_details: 'বিলিং বিবরণ',
+        full_name: 'পুরো নাম',
+        phone: 'ফোন',
+        address: 'ঠিকানা',
+        enter_name: 'আপনার পুরো নাম লিখুন',
+        enter_phone: 'আপনার ফোন নম্বর লিখুন',
+        enter_address: 'আপনার ঠিকানা লিখুন',
+        payment_method: 'পেমেন্ট পদ্ধতি',
+        cash_on_delivery: 'ক্যাশ অন ডেলিভারি',
+        place_order: 'অর্ডার করুন',
+        product_details: 'পণ্যের বিবরণ',
+        quantity: 'পরিমাণ',
+        login: 'লগইন',
+        register: 'রেজিস্টার',
+        email: 'ইমেইল',
+        password: 'পাসওয়ার্ড',
+        confirm_password: 'পাসওয়ার্ড নিশ্চিত করুন',
+        enter_email: 'আ���নার ইমেইল লিখুন',
+        enter_password: 'আপনার পাসওয়ার্ড লিখুন',
+        forgot_password: 'পাসওয়ার্ড ভুলে গেছেন?',
+        no_account: 'অ্যাকাউন্ট নেই?',
+        have_account: 'ইতিমধ্যে অ্যাকাউন্ট আছে?',
+        my_orders: 'আমার অর্ডার',
+        settings: 'সেটিংস',
+        help: 'সাহায্য ও সহায়তা',
+        logout: 'লগআউট',
+        guest: 'অতিথি ব্যবহারকারী',
+        login_to_continue: 'চালিয়ে যেতে লগইন করুন',
+        cancel: 'বাতিল',
+        confirm: 'নিশ্চিত',
+        remove_item: 'আইটেম সরান',
+        remove_item_confirm: 'আপনি কি এই আইটেমটি কার্ট থেকে সরাতে চান?',
+        added_to_cart: 'কার্টে যোগ করা হয়েছে!',
+        order_placed: 'অর্ডার সফলভাবে সম্পন্ন হয়েছে!',
+        login_success: 'লগইন সফল!',
+        register_success: 'রেজিস্ট্রেশন সফল!',
+        logout_success: 'সফলভাবে লগআউট হয়েছে',
+        all_categories: 'সব',
+        zeolite: 'জিওলাইট',
+        oxygen: 'অক্সিজেন',
+        probiotic: 'প্রোবায়োটিক',
+        medicine: 'ওষুধ',
+        feed: 'খাদ্য',
+        equipment: 'সরঞ্জাম'
+      }
+    };
+
+    // Mock Data - In production, this would come from WooCommerce API
+    const mockProducts = [
+      { id: 1, name: 'Premium Zeolite Powder', nameBn: 'প্রিমিয়াম জিওলাইট পাউডার', category: 'zeolite', price: 450, oldPrice: 550, icon: '🪨', badge: 'Best Seller', description: 'High-quality zeolite powder for water purification in fish ponds. Removes ammonia and toxins effectively.' },
+      { id: 2, name: 'Oxygen Tablets 100pc', nameBn: 'অক্সিজেন ট্যাবলেট ১০০টি', category: 'oxygen', price: 350, icon: '💊', description: 'Fast-dissolving oxygen tablets for emergency aeration. Each tablet provides oxygen for 1000L water.' },
+      { id: 3, name: 'Bio Probiotic Plus', nameBn: 'বায়ো প্রোবায়োটিক প্লাস', category: 'probiotic', price: 680, oldPrice: 780, icon: '🧬', badge: 'New', description: 'Advanced probiotic formula for healthy fish gut. Improves digestion and disease resistance.' },
+      { id: 4, name: 'Fish Growth Feed 5kg', nameBn: 'মাছের বৃদ্ধি খাদ্য ৫কেজি', category: 'feed', price: 520, icon: '🐟', description: 'Protein-rich feed for faster fish growth. Contains essential vitamins and minerals.' },
+      { id: 5, name: 'Pond Lime 10kg', nameBn: 'পুকুর চুন ১০কেজি', category: 'medicine', price: 280, icon: '⚪', description: 'Agricultural lime for pond pH management. Helps maintain optimal water conditions.' },
+      { id: 6, name: 'Water Test Kit', nameBn: 'পানি পরীক্ষা কিট', category: 'equipment', price: 890, oldPrice: 1100, icon: '🧪', badge: '20% Off', description: 'Complete water testing kit including pH, ammonia, nitrite, and oxygen level tests.' },
+      { id: 7, name: 'Automatic Aerator', nameBn: 'স্বয়ংক্রিয় এয়ারেটর', category: 'equipment', price: 4500, icon: '💨', description: 'Solar-powered automatic aerator for continuous pond oxygenation.' },
+      { id: 8, name: 'Anti-Fungal Medicine', nameBn: 'অ্যান্টি-ফাঙ্গাল ওষুধ', category: 'medicine', price: 320, icon: '💉', description: 'Effective treatment for fungal infections in fish. Safe for all freshwater species.' }
+    ];
+
+    const mockAdvice = [
+      { id: 1, title: 'How to Maintain Pond Water Quality', titleBn: 'পুকুরের পানির গুণমান কীভাবে বজায় রাখবেন', excerpt: 'Learn the essential tips for maintaining optimal water quality in your fish pond throughout the year.', excerptBn: 'সারা বছর আপনার মাছের পুকুরে সর্বোত্তম পানির গুণমান বজায় রাখার জন্য প্রয়োজনীয় টিপস শিখুন।', icon: '💧', date: '2025-01-02', hasVideo: true, videoId: 'dQw4w9WgXcQ' },
+      { id: 2, title: 'Best Practices for Fish Feeding', titleBn: 'মাছ খাওয়ানোর সেরা অনুশীলন', excerpt: 'Discover the optimal feeding schedule and techniques to maximize fish growth and health.', excerptBn: 'মাছের বৃদ্ধি এবং স্বাস্থ্য সর্বাধিক করতে সর্বোত্তম খাওয়ানোর সময়সূচী এবং কৌশলগুলি আবিষ্কার করুন।', icon: '🐟', date: '2025-01-01' },
+      { id: 3, title: 'Common Fish Diseases and Prevention', titleBn: 'সাধারণ মাছের রোগ এবং প্রতিরোধ', excerpt: 'Identify common fish diseases early and learn prevention strategies to protect your stock.', excerptBn: 'সাধারণ মাছের রোগ প্রথমেই শনাক্ত করুন এবং আপনার মজুদ রক্ষা করতে প্রতিরোধ কৌশল শিখুন।', icon: '🏥', date: '2024-12-28', hasVideo: true, videoId: 'dQw4w9WgXcQ' },
+      { id: 4, title: 'Seasonal Pond Management Guide', titleBn: 'মৌসুমী পুকুর ব্যবস্থাপনা গাইড', excerpt: 'A comprehensive guide to managing your pond during different seasons in Bangladesh.', excerptBn: 'বাংলাদেশে বিভিন্ন ঋতুতে আপনার পুকুর পরিচালনার জন্য একটি বিস্তারিত গাইড।', icon: '📅', date: '2024-12-25' }
+    ];
+
+    const categories = [
+      { id: 'all', name: 'All', nameBn: 'সব', icon: 'fas fa-th-large' },
+      { id: 'zeolite', name: 'Zeolite', nameBn: 'জিওলাইট', icon: 'fas fa-gem' },
+      { id: 'oxygen', name: 'Oxygen', nameBn: 'অক্সিজেন', icon: 'fas fa-wind' },
+      { id: 'probiotic', name: 'Probiotic', nameBn: 'প্রোবায়োটিক', icon: 'fas fa-dna' },
+      { id: 'medicine', name: 'Medicine', nameBn: 'ওষুধ', icon: 'fas fa-pills' },
+      { id: 'feed', name: 'Feed', nameBn: 'খাদ্য', icon: 'fas fa-seedling' },
+      { id: 'equipment', name: 'Equipment', nameBn: 'সরঞ্জাম', icon: 'fas fa-tools' }
+    ];
+
+    // ============================================================
+    // Application State Management
+    // ============================================================
+    class AppState {
+      constructor() {
+        this.state = {
+          currentView: 'home',
+          previousView: null,
+          lang: 'en',
+          theme: 'light',
+          user: null,
+          token: null,
+          cart: [],
+          selectedCategory: 'all',
+          selectedPaymentMethod: 'bkash',
+          calcShape: 'rectangular',
+          products: mockProducts,
+          advice: mockAdvice
+        };
+        this.listeners = [];
+      }
+
+      getState() {
+        return this.state;
+      }
+
+      setState(newState) {
+        this.state = { ...this.state, ...newState };
+        this.notify();
+      }
+
+      subscribe(listener) {
+        this.listeners.push(listener);
+      }
+
+      notify() {
+        this.listeners.forEach(listener => listener(this.state));
+      }
+
+      // Cart operations
+      addToCart(product, quantity = 1) {
+        const cart = [...this.state.cart];
+        const existingIndex = cart.findIndex(item => item.id === product.id);
+
+        if (existingIndex >= 0) {
+          cart[existingIndex].quantity += quantity;
+        } else {
+          cart.push({ ...product, quantity });
+        }
+
+        this.setState({ cart });
+        this.saveCartToStorage();
+      }
+
+      updateCartQuantity(productId, quantity) {
+        if (quantity <= 0) {
+          this.removeFromCart(productId);
+          return;
+        }
+
+        const cart = this.state.cart.map(item =>
+          item.id === productId ? { ...item, quantity } : item
+        );
+        this.setState({ cart });
+        this.saveCartToStorage();
+      }
+
+      removeFromCart(productId) {
+        const cart = this.state.cart.filter(item => item.id !== productId);
+        this.setState({ cart });
+        this.saveCartToStorage();
+      }
+
+      clearCart() {
+        this.setState({ cart: [] });
+        this.saveCartToStorage();
+      }
+
+      getCartTotal() {
+        return this.state.cart.reduce((total, item) => total + (item.price * item.quantity), 0);
+      }
+
+      getCartCount() {
+        return this.state.cart.reduce((count, item) => count + item.quantity, 0);
+      }
+
+      // IndexedDB for cart persistence (simulated with in-memory for iframe)
+      saveCartToStorage() {
+        try {
+          // In production, use IndexedDB
+          // For iframe sandbox, we keep it in memory
+        } catch (e) {
+          console.log('Storage not available');
+        }
+      }
+
+      loadCartFromStorage() {
+        try {
+          // In production, load from IndexedDB
+        } catch (e) {
+          console.log('Storage not available');
+        }
+      }
+    }
+
+    // ============================================================
+    // Main Application
+    // ============================================================
+    class FishCareApp {
+      constructor() {
+        this.store = new AppState();
+        this.confirmCallback = null;
+        this.productQty = 1;
+        this.init();
+      }
+
+      init() {
+        this.detectTheme();
+        this.setupEventListeners();
+        this.store.subscribe(this.render.bind(this));
+        this.store.loadCartFromStorage();
+        this.render(this.store.getState());
+        this.initCalculator();
+      }
+
+      detectTheme() {
+        if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+          document.documentElement.classList.add('dark');
+          this.store.setState({ theme: 'dark' });
+        }
+        window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', event => {
+          if (event.matches) {
+            document.documentElement.classList.add('dark');
+            this.store.setState({ theme: 'dark' });
+          } else {
+            document.documentElement.classList.remove('dark');
+            this.store.setState({ theme: 'light' });
+          }
+        });
+      }
+
+      setupEventListeners() {
+        // Navigation
+        document.querySelectorAll('.nav-item').forEach(item => {
+          item.addEventListener('click', () => {
+            const view = item.dataset.view;
+            this.navigate(view);
+          });
+        });
+
+        // Theme toggle
+        document.getElementById('themeToggle').addEventListener('click', () => {
+          this.toggleTheme();
+        });
+
+        // Language toggle
+        document.getElementById('langToggle').addEventListener('click', () => {
+          this.toggleLanguage();
+        });
+
+        // Calculator tabs
+        document.querySelectorAll('.calc-tab').forEach(tab => {
+          tab.addEventListener('click', () => {
+            document.querySelectorAll('.calc-tab').forEach(t => t.classList.remove('active'));
+            tab.classList.add('active');
+            const shape = tab.dataset.shape;
+            this.store.setState({ calcShape: shape });
+            document.getElementById('rectangularCalc').classList.toggle('hidden', shape !== 'rectangular');
+            document.getElementById('circularCalc').classList.toggle('hidden', shape !== 'circular');
+            this.calculateVolume();
+          });
+        });
+
+        // Calculator inputs
+        document.querySelectorAll('#rectangularCalc input, #circularCalc input').forEach(input => {
+          input.addEventListener('input', () => this.calculateVolume());
+        });
+
+        // Medicine select
+        document.getElementById('medicineSelect').addEventListener('change', () => this.calculateDosage());
+
+        // Search inputs
+        document.getElementById('searchInput').addEventListener('input', (e) => {
+          this.searchProducts(e.target.value);
+        });
+
+        document.getElementById('shopSearchInput').addEventListener('input', (e) => {
+          this.searchProducts(e.target.value);
+        });
+
+        // Payment methods
+        document.querySelectorAll('.payment-method').forEach(method => {
+          method.addEventListener('click', () => {
+            document.querySelectorAll('.payment-method').forEach(m => m.classList.remove('selected'));
+            method.classList.add('selected');
+            this.store.setState({ selectedPaymentMethod: method.dataset.method });
+          });
+        });
+
+        // Modal close on overlay click
+        document.getElementById('productModal').addEventListener('click', (e) => {
+          if (e.target === e.currentTarget) this.closeProductModal();
+        });
+
+        document.getElementById('videoModal').addEventListener('click', (e) => {
+          if (e.target === e.currentTarget) this.closeVideoModal();
+        });
+
+        document.getElementById('confirmModal').addEventListener('click', (e) => {
+          if (e.target === e.currentTarget) this.closeConfirm();
+        });
+      }
+
+      navigate(view, updateNav = true) {
+        const state = this.store.getState();
+        this.store.setState({
+          previousView: state.currentView,
+          currentView: view
+        });
+
+        document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+        document.getElementById(view + 'View').classList.add('active');
+
+        if (updateNav) {
+          document.querySelectorAll('.nav-item').forEach(item => {
+            item.classList.toggle('active', item.dataset.view === view);
+          });
+        }
+
+        // Special handling
+        if (view === 'profile') {
+          this.renderProfile();
+        } else if (view === 'auth') {
+          this.renderAuthForm('login');
+        } else if (view === 'cart') {
+          this.renderCart();
+        } else if (view === 'checkout') {
+          this.renderCheckout();
+        }
+      }
+
+      toggleTheme() {
+        const state = this.store.getState();
+        const newTheme = state.theme === 'dark' ? 'light' : 'dark';
+        document.documentElement.classList.toggle('dark', newTheme === 'dark');
+        this.store.setState({ theme: newTheme });
+
+        const icon = document.querySelector('#themeToggle i');
+        icon.className = newTheme === 'dark' ? 'fas fa-sun' : 'fas fa-moon';
+      }
+
+      toggleLanguage() {
+        const state = this.store.getState();
+        const newLang = state.lang === 'en' ? 'bn' : 'en';
+        this.store.setState({ lang: newLang });
+        document.body.classList.toggle('lang-bn', newLang === 'bn');
+        document.getElementById('langIcon').textContent = newLang.toUpperCase();
+        this.applyTranslations();
+        this.render(this.store.getState());
+      }
+
+      t(key) {
+        const state = this.store.getState();
+        return translations[state.lang][key] || key;
+      }
+
+      applyTranslations() {
+        const state = this.store.getState();
+        document.querySelectorAll('[data-i18n]').forEach(el => {
+          const key = el.dataset.i18n;
+          if (translations[state.lang][key]) {
+            el.textContent = translations[state.lang][key];
+          }
+        });
+
+        document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
+          const key = el.dataset.i18nPlaceholder;
+          if (translations[state.lang][key]) {
+            el.placeholder = translations[state.lang][key];
+          }
+        });
+      }
+
+      render(state) {
+        this.updateCartBadge();
+        this.renderCategories();
+        this.renderProducts();
+        this.renderAdvice();
+        this.applyTranslations();
+      }
+
+      updateCartBadge() {
+        const count = this.store.getCartCount();
+        const badge = document.getElementById('cartBadge');
+        badge.textContent = count;
+        badge.style.display = count > 0 ? 'flex' : 'none';
+      }
+
+      renderCategories() {
+        const state = this.store.getState();
+        const html = categories.map(cat => `
+          <button class="category-chip ${state.selectedCategory === cat.id ? 'active' : ''}"
+                  onclick="app.filterByCategory('${cat.id}')">
+            <i class="${cat.icon}"></i>
+            <span>${state.lang === 'bn' ? cat.nameBn : cat.name}</span>
+          </button>
+        `).join('');
+
+        document.getElementById('categoriesScroll').innerHTML = html;
+        document.getElementById('shopCategoriesScroll').innerHTML = html;
+      }
+
+      renderProducts() {
+        const state = this.store.getState();
+        let products = state.products;
+
+        if (state.selectedCategory !== 'all') {
+          products = products.filter(p => p.category === state.selectedCategory);
+        }
+
+        const html = products.map(product => `
+          <div class="product-card" onclick="app.openProductModal(${product.id})">
+            <div class="product-image">
+              <span>${product.icon}</span>
+              ${product.badge ? `<span class="product-badge">${product.badge}</span>` : ''}
+            </div>
+            <div class="product-info">
+              <span class="product-category">${categories.find(c => c.id === product.category)?.name || ''}</span>
+              <h3 class="product-name">${state.lang === 'bn' ? product.nameBn : product.name}</h3>
+              <div class="product-price">
+                <span class="price-current">৳${product.price}</span>
+                ${product.oldPrice ? `<span class="price-old">৳${product.oldPrice}</span>` : ''}
+              </div>
+              <button class="btn btn-primary btn-sm add-to-cart-btn" onclick="event.stopPropagation(); app.quickAddToCart(${product.id})">
+                <i class="fas fa-cart-plus"></i>
+                <span>${this.t('add_to_cart')}</span>
+              </button>
+            </div>
+          </div>
+        `).join('');
+
+        document.getElementById('featuredProducts').innerHTML = html;
+        document.getElementById('shopProducts').innerHTML = html;
+      }
+
+      renderAdvice() {
+        const state = this.store.getState();
+        const html = state.advice.map(article => `
+          <div class="advice-card" onclick="app.openArticle(${article.id})">
+            <div class="advice-image">
+              <span>${article.icon}</span>
+              ${article.hasVideo ? '<div class="advice-play-btn"><i class="fas fa-play"></i></div>' : ''}
+            </div>
+            <div class="advice-content">
+              <div class="advice-meta">
+                <span><i class="fas fa-calendar"></i> ${article.date}</span>
+                ${article.hasVideo ? '<span><i class="fas fa-video"></i> Video</span>' : ''}
+              </div>
+              <h3 class="advice-title">${state.lang === 'bn' ? article.titleBn : article.title}</h3>
+              <p class="advice-excerpt">${state.lang === 'bn' ? article.excerptBn : article.excerpt}</p>
+            </div>
+          </div>
+        `).join('');
+
+        document.getElementById('latestAdvice').innerHTML = html;
+        document.getElementById('adviceList').innerHTML = html;
+      }
+
+      filterByCategory(categoryId) {
+        this.store.setState({ selectedCategory: categoryId });
+      }
+
+      searchProducts(query) {
+        const state = this.store.getState();
+        if (!query.trim()) {
+          this.store.setState({ products: mockProducts });
+          return;
+        }
+
+        const filtered = mockProducts.filter(p => {
+          const searchText = `${p.name} ${p.nameBn} ${p.category}`.toLowerCase();
+          return searchText.includes(query.toLowerCase());
+        });
+
+        this.store.setState({ products: filtered });
+      }
+
+      openProductModal(productId) {
+        const state = this.store.getState();
+        const product = mockProducts.find(p => p.id === productId);
+        if (!product) return;
+
+        this.productQty = 1;
+        const category = categories.find(c => c.id === product.category);
+
+        document.getElementById('productModalBody').innerHTML = `
+          <div class="product-detail-image">
+            <span>${product.icon}</span>
+          </div>
+          <span class="product-detail-category">${category ? (state.lang === 'bn' ? category.nameBn : category.name) : ''}</span>
+          <h2 class="product-detail-name">${state.lang === 'bn' ? product.nameBn : product.name}</h2>
+          <div class="product-detail-price">
+            <span class="price-current">৳${product.price}</span>
+            ${product.oldPrice ? `<span class="price-old">৳${product.oldPrice}</span>` : ''}
+          </div>
+          <p class="product-detail-desc">${product.description}</p>
+          <div class="product-detail-qty">
+            <label>${this.t('quantity')}:</label>
+            <div class="cart-item-qty">
+              <button class="qty-btn" onclick="app.updateProductQty(-1)">
+                <i class="fas fa-minus"></i>
+              </button>
+              <span class="qty-value" id="productQtyValue">1</span>
+              <button class="qty-btn" onclick="app.updateProductQty(1)">
+                <i class="fas fa-plus"></i>
+              </button>
+            </div>
+          </div>
+          <button class="btn btn-accent btn-block btn-lg" onclick="app.addProductToCart(${product.id})">
+            <i class="fas fa-cart-plus"></i>
+            <span>${this.t('add_to_cart')}</span>
+          </button>
+        `;
+
+        document.getElementById('productModal').classList.add('active');
+      }
+
+      closeProductModal() {
+        document.getElementById('productModal').classList.remove('active');
+      }
+
+      updateProductQty(delta) {
+        this.productQty = Math.max(1, this.productQty + delta);
+        document.getElementById('productQtyValue').textContent = this.productQty;
+      }
+
+      quickAddToCart(productId) {
+        const product = mockProducts.find(p => p.id === productId);
+        if (product) {
+          this.store.addToCart(product, 1);
+          this.showToast(this.t('added_to_cart'), 'success');
+        }
+      }
+
+      addProductToCart(productId) {
+        const product = mockProducts.find(p => p.id === productId);
+        if (product) {
+          this.store.addToCart(product, this.productQty);
+          this.closeProductModal();
+          this.showToast(this.t('added_to_cart'), 'success');
+        }
+      }
+
+      renderCart() {
+        const state = this.store.getState();
+        const container = document.getElementById('cartContainer');
+
+        if (state.cart.length === 0) {
+          container.innerHTML = `
+            <div class="cart-empty">
+              <div class="cart-empty-icon"><i class="fas fa-shopping-cart"></i></div>
+              <h3 class="cart-empty-title">${this.t('cart_empty')}</h3>
+              <p class="cart-empty-text">${this.t('cart_empty_desc')}</p>
+              <button class="btn btn-primary" onclick="app.navigate('shop')">
+                <i class="fas fa-store"></i>
+                <span>${this.t('start_shopping')}</span>
+              </button>
+            </div>
+          `;
+          return;
+        }
+
+        const cartItems = state.cart.map(item => `
+          <div class="cart-item">
+            <div class="cart-item-image">
+              <span>${item.icon}</span>
+            </div>
+            <div class="cart-item-info">
+              <h4 class="cart-item-name">${state.lang === 'bn' ? item.nameBn : item.name}</h4>
+              <div class="cart-item-price">৳${item.price * item.quantity}</div>
+              <div class="cart-item-qty">
+                <button class="qty-btn" onclick="app.updateCartItem(${item.id}, ${item.quantity - 1})">
+                  <i class="fas fa-minus"></i>
+                </button>
+                <span class="qty-value">${item.quantity}</span>
+                <button class="qty-btn" onclick="app.updateCartItem(${item.id}, ${item.quantity + 1})">
+                  <i class="fas fa-plus"></i>
+                </button>
+              </div>
+            </div>
+            <button class="cart-item-remove" onclick="app.confirmRemoveItem(${item.id})">
+              <i class="fas fa-trash-alt"></i>
+            </button>
+          </div>
+        `).join('');
+
+        const subtotal = this.store.getCartTotal();
+        const shipping = 60;
+        const total = subtotal + shipping;
+
+        container.innerHTML = `
+          ${cartItems}
+          <div class="cart-summary">
+            <div class="cart-summary-row">
+              <span>${this.t('subtotal')}</span>
+              <span>৳${subtotal}</span>
+            </div>
+            <div class="cart-summary-row">
+              <span>${this.t('shipping')}</span>
+              <span>৳${shipping}</span>
+            </div>
+            <div class="cart-summary-row total">
+              <span>${this.t('total')}</span>
+              <span class="cart-summary-value">৳${total}</span>
+            </div>
+          </div>
+          <button class="btn btn-accent btn-block btn-lg mt-4" onclick="app.navigate('checkout')">
+            <i class="fas fa-credit-card"></i>
+            <span>${this.t('checkout')}</span>
+          </button>
+        `;
+      }
+
+      updateCartItem(productId, newQty) {
+        this.store.updateCartQuantity(productId, newQty);
+        this.renderCart();
+      }
+
+      confirmRemoveItem(productId) {
+        this.showConfirm(
+          this.t('remove_item'),
+          this.t('remove_item_confirm'),
+          () => {
+            this.store.removeFromCart(productId);
+            this.renderCart();
+          }
+        );
+      }
+
+      renderCheckout() {
+        const subtotal = this.store.getCartTotal();
+        const shipping = 60;
+        const total = subtotal + shipping;
+
+        document.getElementById('checkoutSubtotal').textContent = `৳${subtotal}`;
+        document.getElementById('checkoutShipping').textContent = `৳${shipping}`;
+        document.getElementById('checkoutTotal').textContent = `৳${total}`;
+      }
+
+      placeOrder() {
+        const name = document.getElementById('checkoutName').value.trim();
+        const phone = document.getElementById('checkoutPhone').value.trim();
+        const address = document.getElementById('checkoutAddress').value.trim();
+
+        if (!name || !phone || !address) {
+          this.showToast('Please fill in all fields', 'error');
+          return;
+        }
+
+        this.showLoading(true);
+
+        // Simulate order placement
+        setTimeout(() => {
+          this.showLoading(false);
+          this.store.clearCart();
+          this.showToast(this.t('order_placed'), 'success');
+          this.navigate('home');
+        }, 2000);
+      }
+
+      // Calculator Logic
+      initCalculator() {
+        this.calculateVolume();
+      }
+
+      calculateVolume() {
+        const state = this.store.getState();
+        let volume;
+
+        if (state.calcShape === 'rectangular') {
+          const length = parseFloat(document.getElementById('pondLength').value) || 0;
+          const width = parseFloat(document.getElementById('pondWidth').value) || 0;
+          const depth = parseFloat(document.getElementById('pondDepth').value) || 0;
+          volume = length * width * depth * 1000; // Convert to liters
+        } else {
+          const radius = parseFloat(document.getElementById('pondRadius').value) || 0;
+          const depth = parseFloat(document.getElementById('pondDepthCircular').value) || 0;
+          volume = Math.PI * radius * radius * depth * 1000; // π × r² × d × 1000
+        }
+
+        document.getElementById('volumeResult').textContent = Math.round(volume).toLocaleString();
+        this.calculateDosage();
+      }
+
+      calculateDosage() {
+        const volumeText = document.getElementById('volumeResult').textContent;
+        const volume = parseInt(volumeText.replace(/,/g, '')) || 0;
+        const select = document.getElementById('medicineSelect');
+        const rate = parseFloat(select.options[select.selectedIndex].dataset.rate) || 0;
+
+        const dosage = (volume * rate) / 1000; // Convert to kg or L
+        const medicine = select.value;
+
+        document.getElementById('dosageResult').textContent = dosage.toFixed(1);
+        document.getElementById('dosageUnit').textContent = medicine === 'probiotic' ? 'L' : 'kg';
+      }
+
+      addDosageToCart() {
+        const select = document.getElementById('medicineSelect');
+        const medicine = select.value;
+        const dosageText = document.getElementById('dosageResult').textContent;
+        const dosage = parseFloat(dosageText) || 0;
+
+        // Find matching product
+        const product = mockProducts.find(p => p.category === medicine || p.name.toLowerCase().includes(medicine));
+
+        if (product) {
+          const qty = Math.ceil(dosage); // Round up to nearest unit
+          this.store.addToCart(product, qty);
+          this.showToast(this.t('added_to_cart'), 'success');
+        } else {
+          this.showToast('Product not found', 'error');
+        }
+      }
+
+      // Profile & Auth
+      renderProfile() {
+        const state = this.store.getState();
+        const container = document.getElementById('profileContainer');
+
+        if (!state.user) {
+          container.innerHTML = `
+            <div class="profile-header">
+              <div class="profile-avatar">
+                <i class="fas fa-user"></i>
+              </div>
+              <h2 class="profile-name">${this.t('guest')}</h2>
+              <p class="profile-email">${this.t('login_to_continue')}</p>
+            </div>
+            <button class="btn btn-primary btn-block btn-lg mb-4" onclick="app.navigate('auth')">
+              <i class="fas fa-sign-in-alt"></i>
+              <span>${this.t('login')}</span>
+            </button>
+            <div class="profile-menu">
+              <button class="profile-menu-item" onclick="app.toggleLanguage()">
+                <i class="fas fa-language"></i>
+                <span>Language / ভাষা</span>
+                <div class="lang-switch">
+                  <span class="lang-switch-btn ${state.lang === 'en' ? 'active' : ''}">EN</span>
+                  <span class="lang-switch-btn ${state.lang === 'bn' ? 'active' : ''}">বাং</span>
+                </div>
+              </button>
+              <button class="profile-menu-item">
+                <i class="fas fa-question-circle"></i>
+                <span>${this.t('help')}</span>
+                <i class="fas fa-chevron-right chevron"></i>
+              </button>
+            </div>
+          `;
+        } else {
+          container.innerHTML = `
+            <div class="profile-header">
+              <div class="profile-avatar">
+                ${state.user.name.charAt(0).toUpperCase()}
+              </div>
+              <h2 class="profile-name">${state.user.name}</h2>
+              <p class="profile-email">${state.user.email}</p>
+            </div>
+            <div class="profile-menu">
+              <button class="profile-menu-item">
+                <i class="fas fa-box"></i>
+                <span>${this.t('my_orders')}</span>
+                <i class="fas fa-chevron-right chevron"></i>
+              </button>
+              <button class="profile-menu-item" onclick="app.toggleLanguage()">
+                <i class="fas fa-language"></i>
+                <span>Language / ভাষা</span>
+                <div class="lang-switch">
+                  <span class="lang-switch-btn ${state.lang === 'en' ? 'active' : ''}">EN</span>
+                  <span class="lang-switch-btn ${state.lang === 'bn' ? 'active' : ''}">বাং</span>
+                </div>
+              </button>
+              <button class="profile-menu-item">
+                <i class="fas fa-cog"></i>
+                <span>${this.t('settings')}</span>
+                <i class="fas fa-chevron-right chevron"></i>
+              </button>
+              <button class="profile-menu-item">
+                <i class="fas fa-question-circle"></i>
+                <span>${this.t('help')}</span>
+                <i class="fas fa-chevron-right chevron"></i>
+              </button>
+              <button class="profile-menu-item danger" onclick="app.logout()">
+                <i class="fas fa-sign-out-alt"></i>
+                <span>${this.t('logout')}</span>
+              </button>
+            </div>
+          `;
+        }
+      }
+
+      renderAuthForm(mode = 'login') {
+        const container = document.getElementById('authContainer');
+        const isLogin = mode === 'login';
+
+        container.innerHTML = `
+          <div class="auth-header">
+            <div class="auth-logo">🐟</div>
+            <h1 class="auth-title">${isLogin ? this.t('login') : this.t('register')}</h1>
+            <p class="auth-subtitle">Welcome to FishCare.com.bd</p>
+          </div>
+          <form class="auth-form" onsubmit="app.handleAuth(event, '${mode}')">
+            ${!isLogin ? `
+              <div class="form-group">
+                <label class="form-label">${this.t('full_name')}</label>
+                <input type="text" class="form-input" id="authName" placeholder="${this.t('enter_name')}" required>
+              </div>
+            ` : ''}
+            <div class="form-group">
+              <label class="form-label">${this.t('email')}</label>
+              <input type="email" class="form-input" id="authEmail" placeholder="${this.t('enter_email')}" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label">${this.t('password')}</label>
+              <div class="form-input-wrapper">
+                <input type="password" class="form-input" id="authPassword" placeholder="${this.t('enter_password')}" required>
+                <button type="button" class="password-toggle" onclick="app.togglePasswordVisibility()">
+                  <i class="fas fa-eye"></i>
+                </button>
+              </div>
+            </div>
+            ${!isLogin ? `
+              <div class="form-group">
+                <label class="form-label">${this.t('confirm_password')}</label>
+                <input type="password" class="form-input" id="authConfirmPassword" placeholder="${this.t('confirm_password')}" required>
+              </div>
+            ` : ''}
+            ${isLogin ? `
+              <p class="text-center mb-4">
+                <a href="#" style="color: var(--primary); text-decoration: none; font-size: 14px;">${this.t('forgot_password')}</a>
+              </p>
+            ` : ''}
+            <button type="submit" class="btn btn-primary btn-block btn-lg">
+              ${isLogin ? this.t('login') : this.t('register')}
+            </button>
+          </form>
+          <div class="auth-divider">
+            <span>or</span>
+          </div>
+          <p class="auth-footer">
+            ${isLogin ? this.t('no_account') : this.t('have_account')}
+            <a href="#" onclick="app.renderAuthForm('${isLogin ? 'register' : 'login'}'); return false;">
+              ${isLogin ? this.t('register') : this.t('login')}
+            </a>
+          </p>
+        `;
+      }
+
+      togglePasswordVisibility() {
+        const input = document.getElementById('authPassword');
+        const icon = document.querySelector('.password-toggle i');
+        if (input.type === 'password') {
+          input.type = 'text';
+          icon.className = 'fas fa-eye-slash';
+        } else {
+          input.type = 'password';
+          icon.className = 'fas fa-eye';
+        }
+      }
+
+      handleAuth(event, mode) {
+        event.preventDefault();
+        const email = document.getElementById('authEmail').value;
+        const password = document.getElementById('authPassword').value;
+        const name = mode === 'register' ? document.getElementById('authName').value : null;
+
+        this.showLoading(true);
+
+        // Simulate API call
+        // In production: POST /wp-json/jwt-auth/v1/token for login
+        // In production: POST /wp-json/wp/v2/users for register
+        setTimeout(() => {
+          this.showLoading(false);
+
+          if (mode === 'login') {
+            this.store.setState({
+              user: { name: 'Demo User', email },
+              token: 'mock_jwt_token'
+            });
+            this.showToast(this.t('login_success'), 'success');
+          } else {
+            this.store.setState({
+              user: { name, email },
+              token: 'mock_jwt_token'
+            });
+            this.showToast(this.t('register_success'), 'success');
+          }
+
+          this.navigate('profile');
+        }, 1500);
+      }
+
+      logout() {
+        this.store.setState({ user: null, token: null });
+        this.showToast(this.t('logout_success'), 'success');
+        this.renderProfile();
+      }
+
+      // Advice & Articles
+      openArticle(articleId) {
+        const state = this.store.getState();
+        const article = mockAdvice.find(a => a.id === articleId);
+        if (!article) return;
+
+        if (article.hasVideo) {
+          this.openVideoModal(article.videoId, state.lang === 'bn' ? article.titleBn : article.title);
+        } else {
+          document.getElementById('articleContent').innerHTML = `
+            <div style="padding: 20px;">
+              <button class="btn btn-ghost mb-4" onclick="app.navigate('advice')">
+                <i class="fas fa-arrow-left"></i>
+                <span>Back</span>
+              </button>
+              <h1 style="font-size: 22px; font-weight: 700; margin-bottom: 16px;">
+                ${state.lang === 'bn' ? article.titleBn : article.title}
+              </h1>
+              <div class="advice-meta mb-4">
+                <span><i class="fas fa-calendar"></i> ${article.date}</span>
+              </div>
+              <p style="font-size: 15px; line-height: 1.8; color: var(--text-secondary);">
+                ${state.lang === 'bn' ? article.excerptBn : article.excerpt}
+              </p>
+              <p style="font-size: 15px; line-height: 1.8; color: var(--text-secondary); margin-top: 16px;">
+                This is a demo article. In production, full content would be loaded from the WordPress API using GET /wp-json/wp/v2/posts/${articleId}.
+              </p>
+            </div>
+          `;
+          this.navigate('article', false);
+        }
+      }
+
+      openVideoModal(videoId, title) {
+        document.getElementById('videoTitle').textContent = title;
+        document.getElementById('videoContainer').innerHTML = `
+          <iframe
+            src="https://www.youtube.com/embed/${videoId}?autoplay=1"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+            allowfullscreen>
+          </iframe>
+        `;
+        document.getElementById('videoModal').classList.add('active');
+      }
+
+      closeVideoModal() {
+        document.getElementById('videoModal').classList.remove('active');
+        document.getElementById('videoContainer').innerHTML = '';
+      }
+
+      // UI Helpers
+      showToast(message, type = 'success') {
+        const container = document.getElementById('toastContainer');
+        const toast = document.createElement('div');
+        toast.className = `toast ${type}`;
+        toast.innerHTML = `
+          <div class="toast-icon">
+            <i class="fas fa-${type === 'success' ? 'check' : 'exclamation-circle'}"></i>
+          </div>
+          <span class="toast-message">${message}</span>
+        `;
+        container.appendChild(toast);
+
+        setTimeout(() => {
+          toast.style.animation = 'fadeIn 0.3s ease reverse';
+          setTimeout(() => toast.remove(), 300);
+        }, 3000);
+      }
+
+      showLoading(show) {
+        document.getElementById('loadingOverlay').classList.toggle('active', show);
+      }
+
+      showConfirm(title, message, callback) {
+        document.getElementById('confirmTitle').textContent = title;
+        document.getElementById('confirmMessage').textContent = message;
+        this.confirmCallback = callback;
+        document.getElementById('confirmModal').classList.add('active');
+      }
+
+      closeConfirm() {
+        document.getElementById('confirmModal').classList.remove('active');
+        this.confirmCallback = null;
+      }
+
+      confirmAction() {
+        if (this.confirmCallback) {
+          this.confirmCallback();
+        }
+        this.closeConfirm();
+      }
+    }
+
+    // Initialize App
+    const app = new FishCareApp();
+  </script>
+</body>
+</html>
